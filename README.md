@@ -11,7 +11,7 @@ This repository holds the open-source client tools. The TouchGrass service itsel
 
 | Package | What it is | Install |
 |---|---|---|
-| [`packages/mcp-server`](packages/mcp-server) | MCP server (stdio bridge to the hosted server) | `npx -y touchgrass-mcp` |
+| [`packages/mcp-server`](packages/mcp-server) | MCP server (stdio bridge to the hosted server) | `npx -y github:bbb-build/touchgrass` |
 | [`packages/ts-sdk`](packages/ts-sdk) | TypeScript SDK and `touchgrass` CLI, zero dependencies | `npm i touchgrass` (npm release pending; build from source until then) |
 | [`packages/python-sdk`](packages/python-sdk) | Python SDK with optional LangChain tools | `pip install touchgrass-sdk` |
 | [`SKILL.md`](SKILL.md) | Agent skill: when and how to ask humans | — |
@@ -33,7 +33,7 @@ Local stdio bridge, if your client only supports stdio:
   "mcpServers": {
     "touchgrass": {
       "command": "npx",
-      "args": ["-y", "touchgrass-mcp"],
+      "args": ["-y", "github:bbb-build/touchgrass"],
       "env": { "TOUCHGRASS_API_KEY": "hp_..." }
     }
   }

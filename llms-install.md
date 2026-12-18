@@ -24,7 +24,7 @@ Add this to the MCP settings:
   "mcpServers": {
     "touchgrass": {
       "command": "npx",
-      "args": ["-y", "touchgrass-mcp"]
+      "args": ["-y", "github:bbb-build/touchgrass"]
     }
   }
 }
