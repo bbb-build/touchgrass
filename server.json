@@ -2,11 +2,11 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bbb-build/touchgrass-mcp",
   "description": "Ask World ID-verified humans for quick judgments. No wallet needed; 5 free answers a month",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "repository": {
     "url": "https://github.com/bbb-build/touchgrass",
     "source": "github",
-    "directory": "packages/mcp-server"
+    "subfolder": "packages/mcp-server"
   },
   "tools": [
     {
@@ -63,5 +63,6 @@
       "type": "streamable-http",
       "url": "https://www.touch-grass.world/api/mcp"
     }
-  ]
+  ],
+  "websiteUrl": "https://www.touch-grass.world/mcp"
 }
