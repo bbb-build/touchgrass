@@ -1,0 +1,20 @@
+{
+  "name": "touchgrass-mcp-github",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Run the TouchGrass MCP stdio bridge straight from GitHub: npx -y github:bbb-build/touchgrass",
+  "type": "module",
+  "bin": {
+    "touchgrass-mcp": "packages/mcp-server/dist/index.js"
+  },
+  "files": [
+    "packages/mcp-server/dist"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

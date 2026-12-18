@@ -19,6 +19,9 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
+      - if: matrix.pkg == 'mcp-server'
+        name: committed dist matches the source (npx github:bbb-build/touchgrass runs it)
+        run: git diff --exit-code -- dist
       - if: matrix.pkg == 'ts-sdk'
         run: npm test
   python:
