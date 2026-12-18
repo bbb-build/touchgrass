@@ -1,0 +1,51 @@
+{
+  "name": "touchgrass-mcp",
+  "version": "0.4.0",
+  "description": "MCP Server for TouchGrass Signal Requests: quick human judgments for AI agents, with World ID Live Check status per response",
+  "main": "dist/index.js",
+  "bin": {
+    "touchgrass-mcp": "dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "prepublishOnly": "npm run build",
+    "lint": "echo 'no lint configured'"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "touchgrass",
+    "world-id",
+    "human-feedback",
+    "human-in-the-loop",
+    "claude",
+    "chatgpt"
+  ],
+  "author": "TouchGrass <support@touch-grass.world>",
+  "license": "MIT",
+  "mcpName": "io.github.bbb-build/touchgrass-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bbb-build/touchgrass",
+    "directory": "packages/mcp-server"
+  },
+  "homepage": "https://touch-grass.world/mcp",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

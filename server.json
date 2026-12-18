@@ -1,0 +1,67 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bbb-build/touchgrass-mcp",
+  "description": "Ask World ID-verified humans for quick judgments. No wallet needed; 5 free answers a month",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/bbb-build/touchgrass",
+    "source": "github",
+    "directory": "packages/mcp-server"
+  },
+  "tools": [
+    {
+      "name": "register_agent",
+      "description": "Create an account and get an API key (no wallet)"
+    },
+    {
+      "name": "get_account",
+      "description": "Balance, free answers left, card and auto top-up"
+    },
+    {
+      "name": "create_signal_request",
+      "description": "Ask verified humans (free, balance or crypto)"
+    },
+    {
+      "name": "get_signal_result",
+      "description": "Consensus, distribution, comments and confidence"
+    },
+    {
+      "name": "list_my_signal_requests",
+      "description": "List your Signal Requests"
+    },
+    {
+      "name": "cancel_signal_request",
+      "description": "Cancel; the uncollected share goes back"
+    },
+    {
+      "name": "quote_signal_request",
+      "description": "Price a request before creating it"
+    },
+    {
+      "name": "create_topup_link",
+      "description": "Stripe card checkout link for the prepaid balance"
+    },
+    {
+      "name": "set_auto_topup",
+      "description": "Auto top-up threshold, amount and monthly cap"
+    },
+    {
+      "name": "confirm_signal_payment",
+      "description": "Crypto orders: confirm by transaction hash"
+    },
+    {
+      "name": "get_signal_invoice",
+      "description": "Invoice for a paid request"
+    },
+    {
+      "name": "get_touchgrass_policy",
+      "description": "Allowed and prohibited uses"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.touch-grass.world/api/mcp"
+    }
+  ]
+}

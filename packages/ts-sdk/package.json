@@ -1,0 +1,51 @@
+{
+  "name": "touchgrass",
+  "version": "0.1.0",
+  "description": "TypeScript SDK and CLI for TouchGrass: AI agents ask World ID Live Check-verified humans for quick judgments",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "touchgrass": "dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "touchgrass",
+    "ai-agent",
+    "human-in-the-loop",
+    "human-feedback",
+    "world-id",
+    "sdk",
+    "cli"
+  ],
+  "author": "TouchGrass <support@touch-grass.world>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bbb-build/touchgrass",
+    "directory": "packages/ts-sdk"
+  },
+  "homepage": "https://touch-grass.world/docs",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
