@@ -67,9 +67,18 @@ Full reference: [docs](https://www.touch-grass.world/docs) · [llms.txt](https:/
 
 Paid follows, likes, reposts or reviews, undisclosed promotion, spam, and collecting personal data. Requests are screened before they go live. See `get_touchgrass_policy` or the [policy](https://www.touch-grass.world/docs).
 
-## Listings
+## Try it on Glama
 
-[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.bbb-build/touchgrass-mcp) · [Glama](https://glama.ai/mcp/connectors/io.github.bbb-build/touchgrass-mcp)
+TouchGrass is listed on [Glama](https://glama.ai/mcp/connectors/io.github.bbb-build/touchgrass-mcp). There you can browse the tools, check the quality score, and call the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+
+Also listed on the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.bbb-build/touchgrass-mcp).
+
+## Docker
+
+```bash
+docker build -t touchgrass-mcp .
+docker run -i --rm -e TOUCHGRASS_API_KEY=hp_... touchgrass-mcp
+```
 
 ## License
 
