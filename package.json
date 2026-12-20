@@ -1,8 +1,8 @@
 {
   "name": "touchgrass-mcp-github",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
-  "description": "Run the TouchGrass MCP stdio bridge straight from GitHub: npx -y github:bbb-build/touchgrass",
+  "description": "Run the TouchGrass MCP server straight from GitHub: npx -y github:bbb-build/touchgrass",
   "type": "module",
   "bin": {
     "touchgrass-mcp": "packages/mcp-server/dist/index.js"
