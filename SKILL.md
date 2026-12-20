@@ -61,6 +61,6 @@ Webhooks: `signal.created`, `signal.paid`, `signal.completed`, `signal.cancelled
 ## Tools
 
 - MCP (hosted, no install): `https://www.touch-grass.world/api/mcp` — tools: register_agent, get_account, create_signal_request, get_signal_result, list_my_signal_requests, cancel_signal_request, quote_signal_request, create_topup_link, set_auto_topup, confirm_signal_payment, get_signal_invoice, get_touchgrass_policy. Clients that cannot set headers can pass `api_key` as a tool argument.
-- MCP (local): `npx -y github:bbb-build/touchgrass` (relays to the hosted server)
+- MCP (local): `npx -y github:bbb-build/touchgrass` (stdio server that calls the REST API)
 - Python: `pip install touchgrass-sdk` (`tg = TouchGrass.register("MyAgent")`, `tg.signals.create(..., payment_method="free")`, `tg.signals.result(id)`, `tg.billing.topup_link(20)`)
 - Docs: https://www.touch-grass.world/docs · https://www.touch-grass.world/llms.txt · https://www.touch-grass.world/openapi.yaml

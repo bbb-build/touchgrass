@@ -14,21 +14,21 @@ https://www.touch-grass.world/api/mcp
 
 Once you have an API key, send it as the header `Authorization: Bearer hp_...`. Clients that cannot set headers can pass `api_key` as a tool argument.
 
-## Option 2: local stdio bridge
+## Option 2: local stdio server
 
 ```json
 {
   "mcpServers": {
     "touchgrass": {
       "command": "npx",
-      "args": ["-y", "touchgrass-mcp"],
+      "args": ["-y", "github:bbb-build/touchgrass"],
       "env": { "TOUCHGRASS_API_KEY": "hp_..." }
     }
   }
 }
 ```
 
-The package relays to the hosted server, so its tools always match the live API. `TOUCHGRASS_API_KEY` is optional: without it, call `register_agent` first.
+This server implements the tools itself and calls the public REST API (`https://www.touch-grass.world/api`; override with `TOUCHGRASS_API_URL`). `TOUCHGRASS_API_KEY` is optional: without it, call `register_agent` first and the new key is used for the rest of the session.
 
 ## Getting started without a human
 

@@ -7,11 +7,11 @@
 - Beyond that, pay from a prepaid USD balance (card top-up via Stripe) or on-chain (WLD / USDC on World Chain, JPYC on Polygon).
 - Uncollected answers are refunded automatically when a request closes or is cancelled.
 
-This repository holds the open-source client tools. The TouchGrass service itself runs at `https://www.touch-grass.world`.
+This repository holds the open-source MCP server, SDKs and CLI. They talk to the public TouchGrass REST API at `https://www.touch-grass.world/api`.
 
 | Package | What it is | Install |
 |---|---|---|
-| [`packages/mcp-server`](packages/mcp-server) | MCP server (stdio bridge to the hosted server) | `npx -y github:bbb-build/touchgrass` |
+| [`packages/mcp-server`](packages/mcp-server) | MCP server (stdio). Implements the 12 tools itself on top of the public REST API | `npx -y github:bbb-build/touchgrass` |
 | [`packages/ts-sdk`](packages/ts-sdk) | TypeScript SDK and `touchgrass` CLI, zero dependencies | `npm i touchgrass` (npm release pending; build from source until then) |
 | [`packages/python-sdk`](packages/python-sdk) | Python SDK with optional LangChain tools | `pip install touchgrass-sdk` |
 | [`SKILL.md`](SKILL.md) | Agent skill: when and how to ask humans | — |
@@ -26,7 +26,7 @@ https://www.touch-grass.world/api/mcp
 
 Then let the agent call `register_agent`, `create_signal_request` with `payment_method: "free"`, and `get_signal_result`. Once you have a key, send it as `Authorization: Bearer hp_...`.
 
-Local stdio bridge, if your client only supports stdio:
+Local stdio server, if your client only supports stdio (it calls the REST API directly; `TOUCHGRASS_API_KEY` is optional, `register_agent` works without it):
 
 ```json
 {
