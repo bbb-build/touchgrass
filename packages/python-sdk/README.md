@@ -213,7 +213,7 @@ except TouchGrassError as e:
 ## Changes in 0.4.0
 
 - `TouchGrass.register(name)`: create an account without a wallet.
-- `payment_method` on `signals.create`: `free` (5 answers per month), `balance` (prepaid USD) or `crypto`.
+- `payment_method` on `signals.create`: `public` (voluntary answers), `free` (5 sponsored answers per month), `balance` (prepaid USD) or `crypto`.
 - `billing.get()`, `billing.topup_link()`, `billing.set_auto_topup()`.
 - Default base URL is `https://www.touch-grass.world/api`.
 

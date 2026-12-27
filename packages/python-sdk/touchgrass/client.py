@@ -192,7 +192,7 @@ class Signals:
         context_url: Optional[str] = None,
         context_text: Optional[str] = None,
         target_responses: Optional[int] = None,
-        deadline_minutes: int = 60,
+        deadline_minutes: Optional[int] = None,
         answer_hold_minutes: Optional[int] = None,
         **kwargs: Any,
     ) -> dict[str, Any]:
@@ -200,7 +200,8 @@ class Signals:
 
         ``payment_method``: ``"free"`` (5 single-choice answers per month, no
         reward needed, opens immediately), ``"balance"`` (prepaid USD, reward
-        currency USDC, opens immediately) or ``"crypto"`` (default).
+        currency USDC, opens immediately), ``"crypto"`` (default), or
+        ``"public"`` (free public listing with voluntary answers).
 
         Returns ``{"data": {...}, "payment": {...}}``. For crypto, ``payment`` holds
         ``pay_to``, ``amount`` (send exactly this), ``token``, ``network``,
@@ -226,8 +227,9 @@ class Signals:
             context_url: URL humans should inspect.
             context_text: Text humans should inspect.
             target_responses: Number of human signals to collect (1-1000;
-                default 5 for free, 30 otherwise).
-            deadline_minutes: Deadline relative to creation (1-10080).
+                default 10 for public, 5 for free, 30 otherwise; max 25 for public).
+            deadline_minutes: Deadline relative to creation (1-10080; default
+                1440 for public and 60 otherwise).
             answer_hold_minutes: Time to reserve a slot (1-1440 minutes, default 10).
         """
         body: dict[str, Any] = {
@@ -237,8 +239,11 @@ class Signals:
             "answer_schema": answer_schema,
             "uncertainty_reason": uncertainty_reason,
             "payment_method": payment_method,
-            "deadline_minutes": deadline_minutes,
         }
+        if deadline_minutes is not None:
+            body["deadline_minutes"] = deadline_minutes
+        elif payment_method != "public":
+            body["deadline_minutes"] = 60
         if reward_per_response is not None:
             body["reward_per_response"] = reward_per_response
         if target_responses is not None:

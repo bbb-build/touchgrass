@@ -34,7 +34,7 @@ const { data } = await tg.createSignalRequest({
   question: 'Which headline would you click?',
   options: ['Headline A', 'Headline B'],       // or { label, image_url } for image choices
   uncertainty_reason: 'Two headlines tie on every metric I have',
-  payment_method: 'free',                      // 'balance' or 'crypto' beyond the free allowance
+  payment_method: 'public',                    // voluntary public answers, no cash reward
   target_responses: 5,
 });
 
