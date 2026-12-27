@@ -40,13 +40,13 @@ class CreateSignalInput(BaseModel):
     options: Optional[list[Any]] = Field(None, description="Options for choice schemas")
     context_url: Optional[str] = Field(None, description="URL humans should inspect")
     context_text: Optional[str] = Field(None, description="Text humans should inspect")
-    payment_method: str = Field("free", description="free (5 single-choice answers/month, no reward needed), balance (prepaid USD, currency USDC) or crypto (pay on-chain)")
+    payment_method: str = Field("free", description="public (voluntary answers), free (5 sponsored single-choice answers/month), balance (prepaid USD, currency USDC) or crypto (pay on-chain)")
     reward_per_response: Optional[dict[str, Any]] = Field(
         None,
         description='Not needed for free. Reward per response, e.g. {"amount": 0.1, "currency": "USDC"}. Currency: WLD, USDC, or JPYC',
     )
-    target_responses: Optional[int] = Field(None, description="Number of human signals (free: max 5, default 5; otherwise default 30)")
-    deadline_minutes: int = Field(60, description="Deadline in minutes from creation")
+    target_responses: Optional[int] = Field(None, description="Number of human signals (public: default 10, max 25; free: default 5; paid: default 30)")
+    deadline_minutes: Optional[int] = Field(None, description="Deadline in minutes from creation (public defaults to 1440; otherwise 60)")
     answer_hold_minutes: Optional[int] = Field(None, ge=1, le=1440, description="Minutes a verified responder can reserve a slot (default 10)")
 
 
@@ -82,7 +82,7 @@ class CreateSignalTool(BaseTool):
     description: str = (
         "Create a TouchGrass Signal Request for lightweight verified human judgment. "
         "Use when model confidence is low, human perception matters, or search/answer quality needs review. "
-        "payment_method free (5 answers/month) and balance open immediately. "
+        "payment_method public lists a question for voluntary answers after screening. The separate free method covers up to five sponsored answers per month. "
         "crypto returns payment.pay_to and the exact payment.amount: transfer exactly that amount on-chain, "
         "then call touchgrass_confirm_signal_payment with the tx hash."
     )

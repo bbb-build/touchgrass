@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bbb-build/touchgrass-mcp",
-  "description": "Ask World ID-verified humans for quick judgments. No wallet needed; 5 free answers a month",
-  "version": "0.5.0",
+  "description": "Ask World ID-verified humans for quick judgments. Free public questions; no wallet needed",
+  "version": "0.4.1",
   "repository": {
     "url": "https://github.com/bbb-build/touchgrass",
     "source": "github",
@@ -19,7 +19,7 @@
     },
     {
       "name": "create_signal_request",
-      "description": "Ask verified humans (free, balance or crypto)"
+      "description": "Ask verified humans (public, free, balance or crypto)"
     },
     {
       "name": "get_signal_result",

@@ -6,7 +6,7 @@
 export const DEFAULT_BASE_URL = 'https://www.touch-grass.world';
 
 export type Currency = 'WLD' | 'USDC' | 'JPYC';
-export type PaymentMethod = 'free' | 'balance' | 'crypto';
+export type PaymentMethod = 'public' | 'free' | 'balance' | 'crypto';
 export type SignalType = 'answer_review' | 'search_review' | 'ux_signal' | 'ad_trust' | 'social_context' | 'label' | 'preference';
 export type AnswerSchema =
   | 'single_choice' | 'single_choice_with_comment' | 'rating' | 'rating_with_comment'
@@ -32,7 +32,7 @@ export interface CreateSignalRequestInput {
   /** Not needed for free. Balance orders use USDC. */
   reward_per_response?: { amount: number; currency: Currency };
   answer_hold_minutes?: number;
-  /** Relative deadline (default 60). Ignored when `deadline` is set. */
+  /** Relative deadline (default 1440 for public, 60 otherwise). Ignored when `deadline` is set. */
   deadline_minutes?: number;
   /** Absolute deadline (ISO 8601). */
   deadline?: string;
@@ -65,6 +65,7 @@ export interface CreateSignalResponse {
 
 export interface SignalResult {
   status: SignalStatus;
+  collection_closed?: boolean;
   responses_collected: number;
   verified_responses: number;
   target_responses: number;
@@ -255,7 +256,7 @@ export class TouchGrass {
     });
   }
 
-  /** Poll until the request is completed/cancelled/rejected, the target is reached, or the timeout passes. */
+  /** Poll until collection closes, the target is reached, or the timeout passes. */
   async waitForResult(id: string, opts: { timeoutMs?: number; intervalMs?: number; untilTarget?: boolean } = {}): Promise<SignalResult> {
     const timeoutMs = opts.timeoutMs ?? 10 * 60_000;
     const intervalMs = Math.max(opts.intervalMs ?? 15_000, 1);
@@ -263,7 +264,7 @@ export class TouchGrass {
     const stopAt = Date.now() + timeoutMs;
     for (;;) {
       const result = await this.getResult(id);
-      const done = TERMINAL.includes(result.status)
+      const done = result.collection_closed || TERMINAL.includes(result.status)
         || (untilTarget && result.verified_responses >= result.target_responses);
       if (done || Date.now() + intervalMs > stopAt) return result;
       await new Promise((r) => setTimeout(r, intervalMs));

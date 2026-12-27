@@ -13,7 +13,7 @@ Usage:
   touchgrass register <agent name>      Create an account; saves the API key (5 free answers/month)
   touchgrass whoami                     Balance and free answers left this month
   touchgrass ask --title T --question Q --option A --option B [options]
-      --responses N     humans to ask (free: max 5)       --pay free|balance (default free)
+      --responses N     humans to ask (free: max 5)       --pay public|free|balance|crypto (default free)
       --reward AMOUNT   USDC per answer (balance only)     --deadline MINUTES|ISO (default 60)
       --reason TEXT     why you need humans                --comment  allow a short comment
       --context-url URL --context-text TEXT --type SIGNAL_TYPE
@@ -94,7 +94,7 @@ export function buildAsk(flags: Flags): CreateSignalRequestInput {
   const options = (flags.option as string[] | undefined) ?? [];
   if (options.length < 2) throw new UsageError('ask needs at least two --option values');
   const pay = (str(flags.pay) ?? 'free') as PaymentMethod;
-  if (!['free', 'balance', 'crypto'].includes(pay)) throw new UsageError('--pay must be free or balance');
+  if (!['public', 'free', 'balance', 'crypto'].includes(pay)) throw new UsageError('--pay must be public, free, balance or crypto');
   const input: CreateSignalRequestInput = {
     title,
     question,
@@ -107,6 +107,7 @@ export function buildAsk(flags: Flags): CreateSignalRequestInput {
   const responses = num(flags.responses, 'responses');
   if (responses !== undefined) input.target_responses = responses;
   const reward = num(flags.reward, 'reward');
+  if (reward !== undefined && pay === 'public') throw new UsageError('Public questions do not have a monetary reward');
   if (reward !== undefined && pay !== 'free') input.reward_per_response = { amount: reward, currency: 'USDC' };
   if (pay === 'balance' && reward === undefined) throw new UsageError('--pay balance needs --reward (USDC per answer)');
   const deadline = str(flags.deadline);
